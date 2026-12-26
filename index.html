@@ -1,49 +1,225 @@
 <!doctype html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>TableCraft Restaurant OS — Reservations, menus and magic.</title><meta name="description" content="A complete restaurant website with live menu ordering, table reservations, private-dining enquiries and a covers estimator — sell-ready and simple to "/></head><body>
-<header><div class="nav"><a class="brand" id="brand-name" href="#top">Brand</a>
-<button class="chip" id="menu" aria-label="Toggle menu">Menu</button>
-<nav id="main-nav"><a href="#catalogue-section">Explore</a><a href="#features-section">Features</a><a href="#calculator">Calculator</a><a href="#packages-section">Packages</a><a href="#faq">FAQ</a><a href="#enquiry-section">Enquire</a></nav>
-<button class="basket-btn" id="basket-open">Basket (<span id="basket-count">0</span>)</button></div></header>
-<main id="top">
-<section class="hero"><div class="wrap"><p class="kicker" id="kicker"></p><h1 id="hero-title"></h1><p class="lede" id="hero-lede"></p>
-<div class="actions"><a class="btn" href="#catalogue-section">Explore the catalogue</a><a class="btn ghost" href="#enquiry-section">Book / enquire</a></div></div></section>
-<div class="marquee" id="marquee" aria-hidden="true"></div>
-<section id="catalogue-section"><div class="wrap"><p class="kicker">Catalogue</p><h2>Explore, compare, add to basket</h2>
-<div class="toolbar" id="filters"></div>
-<div class="toolbar"><input id="search" type="search" placeholder="Search the catalogue…" aria-label="Search"/>
-<select id="sort" aria-label="Sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div>
-<div class="grid" id="catalogue"></div>
-<div class="result" id="detail-wrap" style="margin-top:26px"><div id="detail"></div></div></div></section>
-<section id="features-section"><div class="wrap"><p class="kicker">Why it works</p><h2>Built like a product, not a poster</h2><div class="grid" id="features"></div></div></section>
-<section id="calculator"><div class="wrap split"><div><p class="kicker">Interactive tool</p><h2>Private dining estimator</h2>
-<p>Move the sliders — the estimate updates instantly. Every number here is driven by the editable data file, so a buyer can retune it for their own market.</p></div>
-<div class="card"><label>Guests <input id="calc-a" type="range" min="1" max="100" value="12"/></label>
-<label style="margin-top:18px">Courses per guest <input id="calc-b" type="range" min="1" max="52" value="6"/></label>
-<div class="result" id="calc-out" style="margin-top:20px"></div></div></div></section>
-<section id="packages-section"><div class="wrap"><p class="kicker">Packages</p><h2>Simple, honest pricing</h2>
-<label class="toggle"><input type="checkbox" id="annual" style="width:auto"/> Annual billing (two months free)</label>
-<div class="grid" id="packages"></div></div></section>
-<section id="faq"><div class="wrap"><p class="kicker">Questions</p><h2>Everything buyers ask first</h2><div id="faqs"></div></div></section>
-<section id="enquiry-section"><div class="wrap split"><div><p class="kicker">Get started</p><h2>Book, enquire, or ask anything</h2>
-<p id="contact-line"></p><p>The form validates in the browser and produces a clear confirmation summary. Connect it to email, a CRM or a booking system when you go live.</p>
-<div class="result" id="enquiry-result">Your confirmation summary will appear here.</div></div>
-<form id="enquiry" class="card" novalidate>
-<label>Your name <input name="name" required autocomplete="name"/></label>
-<label>Email <input name="email" type="email" required autocomplete="email"/></label>
-<label>Phone <input name="phone" type="tel" autocomplete="tel"/></label>
-<label>I am interested in <select name="interest"><option>Starters</option><option>Mains</option><option>Wood-Fired</option><option>Desserts</option><option>General enquiry</option></select></label>
-<label>Preferred date <input name="date" type="date"/></label>
-<label>Message <textarea name="message" rows="4" placeholder="Tell us what you need…"></textarea></label>
-<button class="btn" type="submit">Send enquiry</button></form></div></section>
+<title>TableCraft — The Counter, Considered</title><meta name="description" content="TableCraft is a twelve-seat chef's counter and the quiet operating system behind it: reservations, tasting menus and private dining."/><meta name="robots" content="index, follow"/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="TableCraft — The Counter, Considered"/>
+<meta property="og:description" content="TableCraft is a twelve-seat chef&#x27;s counter and the quiet operating system behind it: reservations, tasting menus and private dining."/>
+<meta name="theme-color" content="#14100b"/>
+<link rel="canonical" href="https://tablecraft.in/"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%2314100b%27/%3E%3Cpath d=%27M14 22h36M32 22v22M20 52h24%27 stroke=%27%23c79c5e%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E"/>
+<meta property="og:url" content="https://tablecraft.in/"/>
+<meta property="og:image" content="https://tablecraft.in/og.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="TableCraft — The Counter, Considered"/>
+<meta name="twitter:description" content="TableCraft is a twelve-seat chef&#x27;s counter and the quiet operating system behind it: reservations, tasting menus and private dining."/>
+<meta name="twitter:image" content="https://tablecraft.in/og.jpg"/>
+<link rel="manifest" href="./manifest.webmanifest"/>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+</head>
+<body>
+<a class="skip-link" href="#top">Skip to content</a>
+<header class="nav"><a class="wordmark" href="#top">TABLECRAFT<sup>®</sup></a>
+<nav aria-label="Primary"><a href="#menu">Menu</a><a href="#room">The Room</a><a href="#reserve">Reserve</a></nav>
+<button class="nav-cta" id="bag-open" type="button">Selection <span id="bag-count">0</span></button></header>
+<main id="top" tabindex="-1">
+<section class="hero">
+ <div class="hero-copy">
+  <p class="eyebrow">Twelve seats · One seating · Est. 2019</p>
+  <h1>The counter,<br/><em>considered.</em></h1>
+  <p class="lede">A tasting menu written each morning, served across walnut and brass. TableCraft runs the room behind the room — reservations, pacing and private dining, without ever raising its voice.</p>
+  <div class="hero-actions"><a class="btn solid" href="#reserve">Reserve a seat</a><a class="btn line" href="#menu">Tonight's menu</a></div>
+  <dl class="hero-facts"><div><dt>Seats</dt><dd>12</dd></div><div><dt>Courses</dt><dd>9</dd></div><div><dt>Seating</dt><dd>19:30</dd></div></dl>
+ </div>
+ <div class="stage" id="stage" aria-label="Chef's counter photograph, move pointer to tilt">
+  <div class="tilt" id="tilt">
+   <figure class="layer photo"><img src="./src/assets/counter.jpg" data-img="counter" alt="Chef finishing plates along a dark walnut counter beneath brass pendants"/ loading="lazy" decoding="async"></figure>
+   <div class="layer plate-note"><span>Course IV</span><strong>Hand-dived scallop, green oil</strong><small>Plated to order, seat by seat.</small></div>
+   <div class="layer stamp">N° 04<br/><small>Winter menu</small></div>
+  </div>
+  <p class="stage-hint">Move to look around the counter</p>
+ </div>
+</section>
+
+<section class="manifesto reveal"><p class="eyebrow">Our position</p>
+<p class="big">Hospitality is timing. <em>Everything else is decoration.</em></p>
+<div class="cols"><p>Most restaurant software shouts — dashboards, alerts, badges. TableCraft was built in a working dining room, by the people who had to use it at 19:29 with twelve guests at the door.</p>
+<p>So it does three things beautifully: it holds the book, paces the kitchen, and remembers every guest who has ever sat with us. Nothing more. That restraint is the product.</p></div></section>
+
+<section id="menu" class="menu reveal">
+ <div class="section-head"><p class="eyebrow">Winter — Menu N° 04</p><h2>Tonight, in nine<br/><em>movements.</em></h2>
+ <p class="aside">Add a course to your selection to build a private-dining enquiry, or simply read it as it will be served.</p></div>
+ <div class="menu-grid">
+  <figure class="menu-photo parallax-wrap"><img src="./src/assets/scallop.jpg" data-img="scallop" data-parallax="0.08" alt="Seared scallops with herb oil on a stoneware plate"/ loading="lazy" decoding="async"><figcaption>Course IV — photographed at the pass, 18:42.</figcaption></figure>
+  <ol class="courses" id="courses"></ol>
+ </div>
+</section>
+
+<section id="pairing" class="pairing reveal">
+ <div class="section-head"><p class="eyebrow">The pairing flight</p><h2>Composed pour<br/><em>by pour.</em></h2>
+ <p class="aside">Choose a flight, how many movements it should follow and how many guests are drinking. The cellar composes the pours, the pacing and the price — then adds the flight to your selection.</p></div>
+ <div class="pair-grid">
+  <figure class="pair-photo"><img src="./src/assets/panel-course.jpg" alt="Courses being finished at the pass, ready for their pairing" data-parallax="0.08" loading="lazy"/ decoding="async">
+  <figcaption>Poured at the counter, never before the course lands.</figcaption></figure>
+  <div class="pair-panel">
+   <fieldset><legend>Flight</legend><div class="pair-chips" id="pair-style"></div></fieldset>
+   <fieldset><legend>Movements covered</legend><div class="pair-chips" id="pair-count"></div></fieldset>
+   <fieldset><legend>Cellar tier</legend><div class="pair-chips" id="pair-tier"></div></fieldset>
+   <div class="pair-stepper"><span>Guests drinking</span>
+     <button type="button" id="pair-minus" aria-label="Fewer guests">−</button>
+     <strong id="pair-guests-out">2</strong>
+     <button type="button" id="pair-plus" aria-label="More guests">+</button></div>
+   <ol class="pair-list" id="pair-list" aria-live="polite"></ol>
+   <p class="pair-summary" id="pair-summary" aria-live="polite"></p>
+   <button class="btn solid" type="button" id="pair-add">Add this flight to selection</button>
+  </div>
+ </div>
+</section>
+
+<section id="room" class="room">
+ <div class="section-head reveal"><p class="eyebrow">The room</p><h2>Drag through<br/><em>the evening.</em></h2><p class="aside">A short gallery from service. Drag, or use the arrows.</p></div>
+ <div class="gallery" id="gallery" tabindex="0" aria-label="Draggable gallery of the dining room">
+  <div class="track" id="track">
+   <figure class="panel"><img src="./src/assets/gallery-counter.jpg" data-img="galleryCounter" alt="The dining room set for service at dusk" draggable="false"/ loading="lazy" decoding="async"><figcaption><span>01</span> The room at dusk</figcaption></figure>
+   <figure class="panel tall"><img src="./src/assets/gallery-course.jpg" data-img="galleryCourse" alt="Courses being finished at the pass" draggable="false"/ loading="lazy" decoding="async"><figcaption><span>02</span> At the pass</figcaption></figure>
+   <figure class="panel"><img src="./src/assets/gallery-detail.jpg" data-img="galleryDetail" alt="A chef spooning sauce over a plated course" draggable="false"/ loading="lazy" decoding="async"><figcaption><span>03</span> Two hands, last second</figcaption></figure>
+   <figure class="panel end"><div><p class="eyebrow">Private dining</p><h3>The whole counter,<br/><em>yours alone.</em></h3><p>Twelve seats, one menu, no other guests. Enquiries open sixty days ahead.</p><a class="btn line" href="#reserve">Enquire</a></div></figure>
+  </div>
+ </div>
+ <div class="gallery-controls"><button id="g-prev" type="button" aria-label="Previous">←</button><span id="g-index">01 / 04</span><button id="g-next" type="button" aria-label="Next">→</button></div>
+</section>
+
+<section class="numbers reveal">
+ <div><strong data-count="12">12</strong><span>seats, never more</span></div>
+ <div><strong data-count="9">9</strong><span>courses a night</span></div>
+ <div><strong data-count="41">41</strong><span>menus written to date</span></div>
+ <div><strong data-count="98">98</strong><span>% of guests who return</span></div>
+</section>
+
+<section id="reserve" class="reserve">
+ <div class="reserve-copy reveal"><p class="eyebrow">Reservations</p><h2>Hold a seat<br/><em>at the counter.</em></h2>
+ <p>One seating, Tuesday to Saturday. Choose a date, a party size and where you would like to sit — the book answers immediately.</p>
+ <ul class="fine"><li>Cancellations are free until 48 hours before.</li><li>Allergies are noted to the kitchen, not to a form.</li><li>A confirmation reference is issued on screen.</li></ul></div>
+ <form id="reserve-form" class="reserve-form reveal" novalidate><label class="lf-hp" aria-hidden="true">Leave this field empty<input type="text" name="website_url_hp" tabindex="-1" autocomplete="off"></label>
+  <label>Your name<input name="name" autocomplete="name" required/></label>
+  <label>Email<input name="email" type="email" autocomplete="email" required/></label>
+  <div class="row"><label>Date<input name="date" type="date" required/></label>
+  <label>Guests<select name="guests"><option>2</option><option>1</option><option>3</option><option>4</option><option>6</option><option>12 — whole counter</option></select></label></div>
+  <fieldset><legend>Choose your seating</legend><div class="zones" id="zones">
+   <button type="button" data-zone="Chef's counter" class="on" aria-pressed="true">Chef's counter</button>
+   <button type="button" data-zone="Window" aria-pressed="false">Window</button>
+   <button type="button" data-zone="Private room" aria-pressed="false">Private room</button></div></fieldset>
+  <fieldset><legend>Arrival time — one seating at 19:30</legend><div class="slots" id="slots"></div></fieldset>
+  <label>Notes for the kitchen<textarea name="notes" rows="2"></textarea></label>
+  <button class="btn solid wide" type="submit">Request this table</button>
+  <p class="form-msg" id="reserve-msg" aria-live="polite" role="status"></p>
+ </form>
+</section>
+<section class="flow-diagram reveal" aria-label="One evening, paced."><p class="eyebrow">From book to plate</p><h2>One evening, paced.</h2><svg class="flow-line" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 C 250 -10, 420 50, 500 20 S 800 -10, 990 20" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="125" cy="14" r="5" fill="currentColor"/><circle cx="375" cy="26" r="5" fill="currentColor"/><circle cx="625" cy="14" r="5" fill="currentColor"/><circle cx="875" cy="26" r="5" fill="currentColor"/></svg><ol class="flow-steps"><li><span>01</span><h3>The book</h3><p>Twelve seats held, allergies noted.</p></li><li><span>02</span><h3>The pass</h3><p>Courses fired seat by seat.</p></li><li><span>03</span><h3>The counter</h3><p>Nine movements, one seating.</p></li><li><span>04</span><h3>The memory</h3><p>Every guest remembered.</p></li></ol></section>
 </main>
-<footer><div class="wrap"><h2>TableCraft Restaurant OS</h2><p>An original, rebrand-ready website. Change the name, prices and details in one data file and make it yours.</p>
-<p><a href="#catalogue-section">Catalogue</a> · <a href="#packages-section">Packages</a> · <a href="#enquiry-section">Enquire</a></p>
-<p><small>Demonstration brand created for portfolio purposes. No real orders are processed.</small></p></div></footer>
-<div class="drawer" id="drawer" role="dialog" aria-label="Basket"><div class="drawer-panel">
-<button class="chip" id="basket-close">Close ✕</button><h2>Your basket</h2><div id="basket-items"></div>
-<div class="result" id="basket-total" style="margin:20px 0"></div>
-<form id="checkout"><label>Name <input required autocomplete="name"/></label>
-<label>Email <input type="email" required autocomplete="email"/></label>
-<button class="btn" type="submit">Create order summary</button></form></div></div>
-<div class="toast" id="toast" role="status"></div>
-<script type="module" src="/src/main.ts"></script></body></html>
+<footer><p class="wordmark">TABLECRAFT<sup>®</sup></p>
+<p>14 Lantern Yard · One seating, Tuesday–Saturday, 19:30.<br/><a href="mailto:reservations@tablecraft.in">reservations@tablecraft.in</a> · Private dining for up to twelve.<br/>Reservations, pacing and private dining — quietly considered.</p>
+<p><a href="#menu">Menu</a> · <a href="#room">The Room</a> · <a href="#reserve">Reserve</a><br/>© 2026 TableCraft. Twelve seats, never more.</p></footer>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Your selection" inert>
+ <div class="drawer-head"><h2>Your selection</h2><button id="bag-close" type="button">Close</button></div>
+ <div id="bag-items"></div><div class="drawer-total" id="bag-total"></div>
+ <button class="btn solid wide" id="bag-send" type="button">Send as private-dining enquiry</button>
+ <p class="form-msg" id="bag-msg" role="status"></p></aside>
+<div class="scrim" id="scrim"></div><div class="toast" id="toast" role="status"></div>
+<script type="module" src="/src/main.ts"></script><noscript><p style="padding:1rem;text-align:center">This experience needs JavaScript for booking, galleries and live pricing. Please enable JavaScript, or contact us by email and we will help directly.</p></noscript>
+<!--MOTION-LAYER-V1-->
+<style id="motion-layer-v1">
+html{scroll-behavior:smooth}html,body{overflow-x:clip!important}
+#m-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:99999;background:linear-gradient(90deg,#d4af37,#fff2b0,#d4af37);box-shadow:0 0 12px #d4af3788;pointer-events:none}
+.m-reveal{opacity:0;transform:translateY(34px) rotateX(6deg);transform-origin:50% 100%;transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.m-reveal.m-in{opacity:1;transform:none}
+.m-hero-in{animation:mHero 1.1s cubic-bezier(.22,1,.36,1) both}
+@keyframes mHero{from{opacity:0;transform:translateY(44px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}
+.m-particle{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#d4af3700 70%);pointer-events:none;animation:mFloat linear infinite;z-index:1}
+@keyframes mFloat{0%{transform:translateY(20px);opacity:0}15%{opacity:.9}100%{transform:translateY(-46vh);opacity:0}}
+.m-tilt{transition:transform .35s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;position:relative}
+.m-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.22) 48%,transparent 62%);transform:translateX(-120%);transition:transform .8s ease;pointer-events:none;overflow:hidden}
+.m-tilt:hover::after{transform:translateX(120%)}
+a[class*="btn"],button[class*="btn"],a[class*="cta"],button{position:relative;overflow:hidden}
+a[class*="btn"]::before,button[class*="btn"]::before,a[class*="cta"]::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:mShine 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes mShine{0%,55%{left:-80%}85%,100%{left:130%}}
+img.m-zoom{transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+img.m-zoom:hover{transform:scale(1.06)}
+.m-gallery{transition:transform .3s ease-out;will-change:transform}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.m-reveal{opacity:1;transform:none;transition:none}.m-hero-in,.m-particle,a[class*="btn"]::before{animation:none!important}.m-particle{display:none}}
+</style>
+<script id="motion-layer-v1-js">
+(function(){if(window.__motionLayerV1)return;window.__motionLayerV1=1;
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var bar=document.createElement('div');bar.id='m-progress';document.body.appendChild(bar);
+addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/Math.max(1,h.scrollHeight-innerHeight)*100)+'%';},{passive:true});
+var h1=document.querySelector('h1');if(h1&&!reduced)h1.classList.add('m-hero-in');
+// floating particles in first section/header
+var hero=document.querySelector('section,header,main');if(hero&&!reduced){if(getComputedStyle(hero).position==='static')hero.style.position='relative';for(var i=0;i<22;i++){var p=document.createElement('span');p.className='m-particle';var s=4+Math.random()*10;p.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(Math.random()*96)+'%;bottom:'+(Math.random()*30)+'%;animation-duration:'+(5+Math.random()*7)+'s;animation-delay:'+(-Math.random()*8)+'s';hero.appendChild(p);}}
+// scroll reveal stagger
+var sel='h2,h3,section article,article,.card,[class*="card"],[class*="tile"],figure,li';
+var els=[].slice.call(document.querySelectorAll(sel)).filter(function(e){return e.offsetParent!==null&&e.getBoundingClientRect().height>0;}).slice(0,220);
+if(reduced){els.forEach(function(e){e.classList.add('m-in')});}
+else{els.forEach(function(e,i){e.classList.add('m-reveal');e.style.transitionDelay=((i%6)*70)+'ms';});
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('m-in');io.unobserve(x.target);}});},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+els.forEach(function(e){io.observe(e);});
+setTimeout(function(){els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)e.classList.add('m-in');});},1600);}
+// parallax hero images + gallery zoom/skew
+var imgs=[].slice.call(document.querySelectorAll('img'));imgs.forEach(function(im){im.classList.add('m-zoom');});
+var heroImgs=imgs.slice(0,3);
+if(!reduced){var tick=false;addEventListener('scroll',function(){if(tick)return;tick=true;requestAnimationFrame(function(){heroImgs.forEach(function(im){var r=im.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)im.style.translate='0 '+Math.max(-24,Math.min(24,(innerHeight/2-r.top-innerHeight/2)*.04))+'px';});tick=false;});},{passive:true});}
+document.querySelectorAll('[class*="gallery"],[class*="rail"],[class*="track"],[class*="marquee"]').forEach(function(g){g.classList.add('m-gallery');var last=g.scrollLeft||0;g.addEventListener('scroll',function(){var v=(g.scrollLeft-last);last=g.scrollLeft;g.style.transform='skewX('+Math.max(-3,Math.min(3,-v*.06))+'deg)';clearTimeout(g._mt);g._mt=setTimeout(function(){g.style.transform='';},140);},{passive:true});});
+// counters (pure numeric leaf text only)
+document.querySelectorAll('strong,b,span,div,p').forEach(function(e){if(e.children.length)return;var t=(e.textContent||'').trim();var m=t.match(/^([\d,]{1,7})(\+|%|k|K)?$/);if(!m)return;var target=parseInt(m[1].replace(/,/g,''),10);if(!target||target>999999)return;var suffix=m[2]||'';var done=false;var o=new IntersectionObserver(function(en){if(en[0].isIntersecting&&!done){done=true;o.disconnect();if(reduced){e.textContent=t;return;}var st=performance.now();(function step(n){var k=Math.min(1,(n-st)/1400);k=1-Math.pow(1-k,3);e.textContent=Math.round(target*k).toLocaleString('en-IN')+suffix;if(k<1)requestAnimationFrame(step);else e.textContent=t;})(st);}});o.observe(e);});
+// card tilt (pointer only)
+if(!reduced){var tiltEls=document.querySelectorAll('article,.card,[class*="card"],[class*="panel"],[class*="product"],[class*="plan"]');if(!tiltEls.length)tiltEls=document.querySelectorAll('section>div,main>div');tiltEls.forEach(function(c){c.classList.add('m-tilt');c.addEventListener('pointermove',function(ev){var r=c.getBoundingClientRect();var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*8)+'deg) rotateX('+(-y*8)+'deg) translateY(-4px)';});c.addEventListener('pointerleave',function(){c.style.transform='';});});}
+// magnetic CTA
+if(!reduced){document.querySelectorAll('a[class*="btn"],a[class*="cta"],button[class*="btn"]').forEach(function(b){b.addEventListener('pointermove',function(ev){var r=b.getBoundingClientRect();b.style.translate=((ev.clientX-r.left-r.width/2)*.18)+'px '+((ev.clientY-r.top-r.height/2)*.28)+'px';});b.addEventListener('pointerleave',function(){b.style.translate='';});});}
+// modal / FAQ morph + marquee
+document.querySelectorAll('details,[class*="faq"],[class*="accordion"]').forEach(function(f){f.classList.add('m-faq');f.addEventListener('click',function(){f.animate([{transform:'scale(.995)'},{transform:'scale(1)'}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'});});});
+document.querySelectorAll('dialog,[class*="modal"],[class*="dialog"],[class*="lightbox"],[class*="drawer"],[class*="sheet"]').forEach(function(m){m.classList.add('m-modal');new MutationObserver(function(){if(m.open||m.classList.contains('open')||m.classList.contains('active')||getComputedStyle(m).display!=='none')m.animate([{opacity:0,transform:'translateY(26px) scale(.97)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});}).observe(m,{attributes:true,attributeFilter:['open','class','style']});});
+document.querySelectorAll('[class*="marquee"],[class*="ticker"]').forEach(function(m){m.classList.add('m-marquee');if(!reduced&&m.children.length)m.animate([{transform:'translateX(0)'},{transform:'translateX(-2%)'}],{duration:6000,direction:'alternate',iterations:Infinity,easing:'ease-in-out'});});
+
+})();
+</script>
+<!--/MOTION-LAYER-V1-->
+<nav id="lf-legal" aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></nav>
+
+<!-- launch-fix-v1 -->
+<style id="launch-fix-style">
+:focus-visible{outline:3px solid #d9b45b;outline-offset:3px}
+#lf-cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:99999;background:#10251e;color:#f5eedd;border:1px solid #d9b45b;border-radius:16px;padding:16px 18px;font:15px/1.5 system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;max-width:680px;margin:auto}
+#lf-cookie a{color:#f0cd78}#lf-cookie button{margin:10px 8px 0 0;padding:10px 18px;border-radius:999px;border:1px solid #d9b45b;cursor:pointer;font-weight:700}
+#lf-cookie .lf-accept{background:#d9b45b;color:#10251e}#lf-cookie .lf-decline{background:transparent;color:#f5eedd}
+#lf-legal{padding:22px 16px;text-align:center;font:14px system-ui,sans-serif}
+#lf-legal a{margin:0 10px}
+.lf-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<div id="lf-cookie" role="dialog" aria-label="Cookie consent"><strong>Cookies</strong><br>We use essential storage for site preferences. Read our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms</a>.<br><button type="button" class="lf-accept" id="lf-accept">Accept</button><button type="button" class="lf-decline" id="lf-decline">Decline</button></div>
+<script id="launch-fix-script">
+(function(){
+  // Analytics hook: owner sets a real ID here at deploy time. No ID is invented.
+  window.__ANALYTICS_ID__ = window.__ANALYTICS_ID__ || null;
+  var box=document.getElementById('lf-cookie');
+  try{
+    if(box && !localStorage.getItem('lf-cookie-consent')) box.style.display='block';
+    function set(v){try{localStorage.setItem('lf-cookie-consent',v)}catch(e){} if(box)box.style.display='none';}
+    var a=document.getElementById('lf-accept'), d=document.getElementById('lf-decline');
+    if(a)a.addEventListener('click',function(){set('accepted')});
+    if(d)d.addEventListener('click',function(){set('declined')});
+  }catch(e){ if(box)box.style.display='block'; }
+  document.querySelectorAll('form').forEach(function(f){
+    f.addEventListener('submit',function(ev){
+      var hp=f.querySelector('[name="website_url_hp"]');
+      if(hp && hp.value){ev.preventDefault();return;}
+      var bad=null;
+      f.querySelectorAll('[required]').forEach(function(el){ if(!bad && !String(el.value||'').trim()) bad=el; });
+      var em=f.querySelector('input[type="email"]');
+      if(!bad && em && em.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) bad=em;
+      if(bad){ev.preventDefault();bad.focus();bad.setAttribute('aria-invalid','true');}
+    });
+  });
+})();
+</script>
+
+</body></html>
